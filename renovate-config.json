@@ -4,5 +4,6 @@
   "extends": [
     "config:recommended"
   ],
-  "dependencyDashboard": false
+  "dependencyDashboard": false,
+  "osvVulnerabilityAlerts": true
 }
