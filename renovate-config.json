@@ -5,5 +5,9 @@
     "config:recommended"
   ],
   "dependencyDashboard": false,
-  "osvVulnerabilityAlerts": true
+  "osvVulnerabilityAlerts": true,
+  "timezone": "Europe/Madrid",
+  "postUpdateOptions": [
+    "gomodTidy"
+  ]
 }
