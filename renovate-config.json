@@ -2,12 +2,35 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Shared Renovate preset for crstian19 repositories",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    "helpers:pinGitHubActionDigestsToSemver"
   ],
-  "dependencyDashboard": false,
+  "minimumReleaseAge": "3 days",
+  "vulnerabilityAlerts": {
+    "description": "Security updates must not wait for the release-age cushion: they open as soon as OSV reports them.",
+    "minimumReleaseAge": null
+  },
+  "dependencyDashboard": {
+    "enabled": false
+  },
   "osvVulnerabilityAlerts": true,
   "timezone": "Europe/Madrid",
   "postUpdateOptions": [
     "gomodTidy"
+  ],
+  "packageRules": [
+    {
+      "description": "Minor, patch, pin and digest action updates are reviewed together; major action updates keep their own pull request so a breaking bump is easy to isolate.",
+      "groupName": "GitHub Actions",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ]
+    }
   ]
 }
