@@ -28,6 +28,30 @@
         "minor",
         "patch"
       ]
+    },
+    {
+      "description": "Go repos: CI reads the Go version from go.mod, so the go directive must move with the toolchain. Renovate leaves it alone unless the range strategy is bump.",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchDepNames": [
+        "go"
+      ],
+      "matchDepTypes": [
+        "golang"
+      ],
+      "rangeStrategy": "bump"
+    },
+    {
+      "description": "Bump Go in go.mod and mise.toml in one pull request; bumping only mise.toml kept CI on the old, vulnerable toolchain.",
+      "matchManagers": [
+        "gomod",
+        "mise"
+      ],
+      "matchDepNames": [
+        "go"
+      ],
+      "groupName": "go"
     }
   ]
 }
